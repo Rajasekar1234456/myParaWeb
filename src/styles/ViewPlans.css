@@ -1,0 +1,398 @@
+/* View Plans Overlay */
+.view-plans-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* View Plans Modal */
+.view-plans-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  width: 604px;
+  height: 550px;
+  background: #f8faff;
+  border-radius: 20px;
+}
+
+/* Plans Content */
+.plans-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0px 40px;
+  gap: 40px;
+  width: 604px;
+  height: 550px;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Plans Header */
+.plans-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px 300px;
+  gap: 40px;
+  width: 604px;
+  height: 30px;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Plans Title */
+.plans-title {
+  width: 200px;
+  height: 30px;
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 30px;
+  text-align: center;
+  color: #504e59;
+  margin: 0;
+  flex: none;
+}
+
+/* Plans Body */
+.plans-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0px;
+  gap: 40px;
+  width: 477px;
+  height: 410px;
+  flex: none;
+}
+
+/* Content Switcher */
+.content-switcher {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+  isolation: isolate;
+  width: 332px;
+  height: 41px;
+  background: #1f1e24;
+  border-radius: 18px;
+  flex: none;
+  gap: 0;
+}
+
+/* Switcher Section */
+.switcher-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 10px;
+  width: 162px;
+  height: 33px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  flex: 1;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.switcher-section.active {
+  background: linear-gradient(
+    176.31deg,
+    rgba(0, 140, 255, 0.98) 9.95%,
+    #2964ff 54.3%,
+    #063cc7 94.04%
+  );
+  z-index: 2;
+}
+
+/* Switcher Label */
+.switcher-label {
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: center;
+  flex: none;
+}
+
+.switcher-section.active .switcher-label {
+  color: #ffffff;
+}
+
+.switcher-section:not(.active) .switcher-label {
+  color: #adacaf;
+}
+
+/* Monthly Plan */
+.monthly-plan {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 16px 40px;
+  gap: 20px;
+  width: 394px;
+  height: 329px;
+  background: #f1f5ff;
+  border: 1px solid rgba(31, 30, 36, 0.1);
+  border-radius: 20px;
+  flex: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Monthly Plan Hover Effect */
+.monthly-plan:hover {
+  transform: translateY(1px) scale(1);
+  box-shadow: 0 12px 24px rgba(41, 100, 255, 0.12),
+    0 4px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(41, 100, 255, 0.3);
+  background: #f1f5ff;
+}
+
+/* Plan Details */
+.plan-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 40px;
+  width: 100%;
+  flex: none;
+}
+
+/* Most Purchased Badge */
+.most-purchased-badge {
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #2964ff;
+  padding: 6px 12px;
+  background: white !important;
+  border-radius: 5px;
+  height: 30px;
+  flex: none;
+}
+
+/* Plan Icon Wrapper */
+.plan-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.plan-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* Icon animation on card hover */
+.monthly-plan:hover .plan-icon-wrapper {
+  transform: scale(1.1); /* Scale only, no rotation */
+}
+
+/* Plan Pricing */
+.plan-pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 20px;
+  width: 362px;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Price Container */
+.price-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 16px;
+  width: 100%;
+  flex: none;
+}
+
+/* Price Row */
+.price-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 0px;
+  gap: 2px;
+  height: 30px;
+  flex: none;
+  margin-bottom: 0px;
+}
+
+/* Currency Icon */
+.currency-icon {
+  width: 18px;
+  height: 24px;
+  flex: none;
+  object-fit: contain;
+}
+
+/* Price Value */
+.price-value {
+  height: 30px;
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  text-align: center;
+  color: #0a1a2b;
+  flex: none;
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Price color change on card hover */
+.monthly-plan:hover .price-value {
+  color: #0a1a2b;
+}
+
+/* Plan Description */
+.plan-desc {
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #1f1e24;
+  margin: 0;
+  flex: none;
+}
+
+/* Start Button */
+.start-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 8px;
+  width: 101px;
+  height: 40px;
+  background: #504e59;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  flex: none;
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color: #feffff;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.start-btn:hover {
+  background: rgb(45, 46, 51);
+  transform: scale(1.05);
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 0px 0px;
+}
+
+.start-btn:active {
+  transform: scale(0.98);
+}
+
+/* Responsive - Mobile */
+@media (max-width: 640px) {
+  .view-plans-modal {
+    width: calc(100vw - 32px);
+    max-width: 604px;
+    height: auto;
+    min-height: 450px;
+  }
+
+  .plans-content {
+    width: 100%;
+    height: auto;
+    padding: 24px 16px 32px;
+  }
+
+  .plans-header {
+    width: 100%;
+    padding: 0px;
+  }
+
+  .plans-title {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .plans-body {
+    width: 100%;
+    height: auto;
+  }
+
+  .content-switcher {
+    width: calc(100% - 32px);
+    max-width: 332px;
+  }
+
+  .monthly-plan {
+    width: calc(100% - 32px);
+    max-width: 394px;
+  }
+
+  .plan-details {
+    width: 100%;
+  }
+
+  .plan-pricing {
+    width: 100%;
+  }
+
+  .price-container {
+    width: 100%;
+  }
+}
+
+/* Responsive - Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .view-plans-modal {
+    width: calc(100vw - 48px);
+    max-width: 604px;
+  }
+}
+
+@media (max-width: 320px) and (max-height: 550px) {
+  .plans-content {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+  .plan-details {
+    gap: 10px !important;
+  }
+}

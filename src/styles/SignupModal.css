@@ -1,0 +1,496 @@
+/* Signup Modal Overlay */
+.signup-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Signup Modal */
+.signup-modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px;
+  gap: 22px;
+  width: 484px;
+  height: 372px;
+  left: calc(50% - 484px / 2);
+  top: calc(50% - 372px / 2 - 125px);
+  background: #f8faff;
+  border: 1px solid #95aeff;
+  border-radius: 24px;
+  outline: none !important;
+  box-shadow: 0px 0px 9px 6px rgba(0, 0, 0, 0.15);
+  border: none !important;
+}
+
+/* Signup Modal Content */
+.signup-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 32px;
+  width: 384px;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Signup Header */
+.signup-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 8px;
+  width: 384px;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Signup Title */
+.signup-title {
+  width: 384px;
+  height: 30px;
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1f1e24;
+  margin: 0;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Signup Subtitle */
+.signup-subtitle {
+  width: 384px;
+  height: 24px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1f1e24;
+  margin: 0;
+  flex: none;
+  align-self: stretch;
+}
+
+/* View Plans Link */
+.view-plans-link {
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #1935ff;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  margin-left: 0.2em !important;
+}
+
+.view-plans-link:hover {
+  color: #2563eb;
+}
+
+/* Signup Form */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 8px;
+  width: 384px;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Signup Inputs */
+.signup-inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 18px;
+  width: 384px !important;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Text Field */
+.text-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4px 20px;
+  width: 384px !important;
+  height: 40px;
+  background: #ffffff;
+  border: 1px solid rgba(31, 30, 36, 0.1);
+  border-radius: 16px;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Signup Input Wrapper */
+.signup-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 384px;
+  min-height: 40px;
+  height: 40px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  flex: none;
+  align-self: stretch;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Signup Input */
+.signup-input {
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color: #504e59;
+  padding: 16px;
+  gap: 16px;
+  width: 384px;
+  height: 40px;
+  background: #ffffff;
+  border: none;
+  border-radius: 16px;
+  flex: none;
+  align-self: stretch;
+  cursor: pointer;
+  outline: none;
+}
+
+.signup-input.with-country-code {
+  padding-left: 12px;
+  padding-right: 16px;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  align-self: stretch;
+}
+
+@media (max-width: 640px) {
+  .signup-input-wrapper {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+  }
+
+  .signup-input {
+    width: 100% !important;
+    padding: 0 !important;
+    height: 100% !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    font-size: 16px !important;
+    background: transparent !important;
+  }
+
+  .signup-input.with-country-code {
+    padding-left: 12px !important;
+    padding-right: 16px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    height: 100% !important;
+  }
+}
+
+.signup-input::placeholder {
+  color: #1f1e24;
+  opacity: 0.3;
+}
+
+/* Continue Button */
+.continue-btn {
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color: #504e59;
+  padding: 16px;
+  gap: 16px;
+  width: 384px;
+  height: 40px;
+  background: #feffff;
+  border: 1px solid #504e59;
+  border-radius: 16px;
+  flex: none;
+  align-self: stretch;
+  cursor: pointer;
+}
+
+.continue-btn:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.continue-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Separator */
+.separator {
+  width: 384px;
+  height: 24px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1f1e24;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Google Button */
+.google-btn {
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+  width: 384px;
+  height: 40px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  flex: none;
+  align-self: stretch;
+  cursor: pointer;
+}
+
+.google-btn:hover {
+  background: #f9fafb;
+}
+
+/* Google Icon */
+.google-icon {
+  width: 20px !important;
+  height: 20px !important;
+  flex: none;
+  object-fit: contain;
+}
+
+/* Google Label */
+.google-label {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  color: #1e293b;
+  flex: none;
+}
+
+/* Google Login Wrapper - for @react-oauth/google */
+.google-login-wrapper {
+  width: 384px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  align-self: stretch;
+  position: relative;
+}
+
+/* Custom Google Button - matches Continue button style */
+.google-custom-btn {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+  width: 384px;
+  height: 40px;
+  background: #feffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  font-family: 'Figtree', sans-serif !important;
+  flex: none;
+  align-self: stretch;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color: #1e293b;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.google-custom-btn:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.google-custom-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.google-custom-btn .google-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.google-custom-btn span {
+  flex: none;
+  order: 1;
+}
+
+/* Responsive - Mobile */
+@media (max-width: 640px) {
+  .signup-modal {
+    width: calc(100vw - 32px);
+    max-width: 484px;
+    padding: 24px 20px;
+  }
+
+  .signup-modal-content {
+    width: 100%;
+    gap: 24px;
+  }
+
+  .signup-header,
+  .signup-form,
+  .signup-inputs,
+  .text-field,
+  .continue-btn,
+  .separator,
+  .google-btn,
+  .google-custom-btn,
+  .google-login-wrapper {
+    width: 100% !important;
+  }
+
+  .signup-title {
+    font-size: 20px;
+    line-height: 26px;
+    height: auto;
+    width: 100% !important;
+  }
+
+  .signup-subtitle {
+    font-size: 14px;
+    line-height: 20px;
+    height: auto;
+    width: 100% !important;
+  }
+
+  /* Mobile-specific input field styling */
+  .text-field {
+    width: 100% !important;
+    max-width: 100%;
+    padding: 4px 16px !important;
+    height: 48px !important; /* Slightly taller for better touch target */
+  }
+
+  .signup-input {
+    font-size: 16px !important; /* Prevent zoom on iOS */
+    line-height: 20px;
+    padding: 0 !important;
+    height: 100% !important;
+    background: transparent !important;
+  }
+
+  .signup-input.with-country-code {
+    padding-left: 12px !important;
+    padding-right: 16px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    height: 100% !important;
+  }
+
+  .signup-input::placeholder {
+    font-size: 16px !important; /* Match input font size */
+    opacity: 0.4;
+  }
+
+  .continue-btn {
+    width: 100% !important;
+    height: 48px !important; /* Match input height */
+    font-size: 16px !important;
+  }
+
+  .google-custom-btn {
+    width: 100% !important;
+    height: 48px !important; /* Match other buttons */
+    font-size: 16px !important;
+  }
+}
+
+/* Responsive - Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .signup-modal {
+    width: calc(100vw - 48px);
+    max-width: 484px;
+  }
+
+  .signup-input.with-country-code {
+    padding-left: 12px;
+    padding-right: 16px;
+  }
+}

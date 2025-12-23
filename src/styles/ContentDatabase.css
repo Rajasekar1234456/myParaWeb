@@ -1,0 +1,171 @@
+.content-database-container {
+  padding: 40px 20px 40px 50px !important;
+  max-width: 900px;
+  min-height: 100vh; /* Ensure container can expand */
+}
+
+/* Desktop: Align heading with Content Database link */
+@media (min-width: 1024px) {
+  /* .content-database-container {
+    padding-left: 0 !important;
+    padding-top: 0 !important;
+  } */
+
+  .content-database-title {
+    /* Align with Content Database link: sidebar padding (16px) + icon (24px) + gap (6px) + link padding (8px) = 54px offset from sidebar left */
+    /* When sidebar is open (280px), heading should be at same position as link text */
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    /* Vertical alignment: logo margin-bottom (24px) + match nav item vertical position */
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    line-height: 32px !important; /* Match nav item height */
+  }
+}
+
+/* Disable scrolling on desktop for content database */
+@media (min-width: 1024px) {
+  .main-content:has(.content-database-container) {
+    /* overflow-y: hidden !important; */
+    overflow-x: hidden !important;
+  }
+}
+
+/* Tablet: Add left padding for sidebar */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .content-database-container {
+    padding-left: 80px !important;
+  }
+}
+
+.content-database-content {
+  background: #ffffff;
+  padding: 0;
+}
+
+.content-database-title {
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  color: #1f1e24;
+  margin-bottom: 40px !important;
+  padding-bottom: 0;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  /* Align with Content Database link in sidebar */
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.content-section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 24px !important;
+  font-weight: 500 !important;
+  color: #1f1e24;
+  margin-bottom: 20px !important;
+}
+
+.content-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.content-list li {
+  font-size: 16px;
+  font-weight: 400;
+  color: #1f1e24;
+  line-height: 1.8;
+  padding: 5px 0;
+  padding-left: 24px;
+  position: relative;
+}
+
+.content-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #333333;
+  font-weight: bold;
+  font-size: 16px !important;
+}
+
+/* Responsive adjustments */
+
+/* Mobile devices (max-width: 767px) */
+@media (max-width: 767px) {
+  .content-database-container {
+    padding-left: 30px !important;
+    padding-right: 20px !important;
+    padding-bottom: 40px !important;
+  }
+  .content-database-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    padding-left: 0 !important;
+  }
+  .section-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .content-list li {
+    font-size: 16px;
+    padding-left: 20px;
+  }
+
+  /* Enable scrolling on mobile for content database */
+  .main-content.content-database-page,
+  .main-content:has(.content-database-container) {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    height: auto !important;
+    min-height: 100vh !important;
+  }
+
+  /* Remove height constraint on wrapper for content database */
+  .main-content.content-database-page > div,
+  .main-content:has(.content-database-container) > div {
+    /* height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important; */
+  }
+}
+
+/* Tablet devices (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .content-database-container {
+    padding-left: 80px !important;
+    padding-right: 20px !important;
+    padding-bottom: 40px !important;
+  }
+  .content-database-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    padding-left: 0 !important;
+  }
+  .section-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .content-list li {
+    font-size: 14px;
+    padding-left: 20px;
+  }
+
+  /* Enable scrolling on tablet for content database */
+  .main-content.content-database-page,
+  .main-content:has(.content-database-container) {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Remove height constraint on wrapper for content database */
+  .main-content.content-database-page > div,
+  .main-content:has(.content-database-container) > div {
+    /* height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important; */
+  }
+}

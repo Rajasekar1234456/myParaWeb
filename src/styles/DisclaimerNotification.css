@@ -1,0 +1,204 @@
+/* Figma Styles for Disclaimer */
+.disclaimer-notification-figma {
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 20px 30px;
+  gap: 12px;
+  isolation: isolate;
+  position: relative;
+  width: 221px;
+  height: 156px;
+  /* Primary Black */
+  background: #1F1E24;
+  border-radius: 12px;
+  z-index: 99999;
+}
+
+.disclaimer-content-wrapper {
+  /* Frame 111 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 12px;
+  width: 181px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+  z-index: 0;
+}
+
+.disclaimer-header-figma {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0px;
+  gap: 12px;
+  width: 181px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+  z-index: 0;
+}
+
+.disclaimer-title-figma {
+  width: 76px;
+  height: 18px;
+  /* Body 5 */
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 18px;
+  /* identical to box height, or 150% */
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* Light Indigo */
+  color: #95AEFF;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.disclaimer-body-figma {
+  width: 181px;
+  height: 64px;
+  /* Body 6 */
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  /* or 133% */
+  display: flex;
+  align-items: center;
+  /* White */
+  color: #FFFFFF;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+  z-index: 1;
+}
+
+.disclaimer-close-btn-figma {
+  /* Frame 112 */
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  right: 20px;
+  top: -12px;
+  /* Indigo */
+  background: #1935FF;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+.disclaimer-close-btn-figma:hover {
+  transform: scale(1.1);
+}
+
+.disclaimer-close-btn-figma .MuiSvgIcon-root {
+  width: 16px;
+  height: 16px;
+  color: #FEFFFF;
+}
+
+.disclaimer-notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.disclaimer-notification.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.disclaimer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.disclaimer-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.disclaimer-close-btn {
+  color: #95AEFF !important;
+  padding: 4px !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.disclaimer-close-btn:hover {
+  background-color: rgba(149, 174, 255, 0.1) !important;
+}
+
+.disclaimer-close-btn .MuiSvgIcon-root {
+  font-size: 18px;
+}
+
+.disclaimer-content {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e5e7eb;
+  font-weight: 400;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .disclaimer-notification {
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+}
+
+/* Animation for fade out */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+

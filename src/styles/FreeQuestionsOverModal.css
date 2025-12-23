@@ -1,0 +1,335 @@
+/* Free Questions Overlay */
+.free-questions-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  /* REMOVED: backdrop-filter: blur(4px); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Free Questions Modal */
+.free-questions-modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px;
+  gap: 22px;
+  
+  width: 484px;
+  
+  /* lightest indigo */
+  background: #F8FAFF;
+  /* Light Indigo */
+  border: 1px solid #95AEFF;
+  /* Drop-Shadow-15 */
+  box-shadow: 0px 0px 9px 6px rgba(0, 0, 0, 0.15);
+  border-radius: 24px;
+  
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Modal Content */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 32px;
+  
+  width: 384px;
+  
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 1;
+}
+
+/* Modal Header */
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 0px;
+  
+  width: 384px;
+  
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Modal Title */
+.modal-title {
+  width: 384px;
+  
+  /* Body 1 */
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  
+  text-align: center;
+  
+  /* Primary Black */
+  color: #1F1E24;
+  
+  margin: 0;
+  
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Modal Subtitle */
+.modal-subtitle {
+  width: 384px;
+  
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  
+  text-align: center;
+  
+  color: #1F1E24;
+  
+  margin: 0;
+  
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Modal Actions */
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 18px;
+  
+  width: 384px;
+  
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Signup Button (Default style) */
+.modal-signup-btn {
+  box-sizing: border-box;
+  
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 8px;
+  
+  width: 384px;
+  height: 40px;
+  
+  /* Background */
+  background: #FEFFFF;
+  /* Primary Black-Light */
+  border: 0.5px solid #504E59;
+  border-radius: 16px;
+  
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+  
+  cursor: pointer;
+  
+  /* SH5 */
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  
+  /* Primary Black-Light */
+  color: #504E59;
+  
+  transition: all 0.2s ease;
+}
+
+.modal-signup-btn:hover {
+  background: #f9fafb;
+  border-color: #3d3b42;
+}
+
+.modal-signup-btn:active {
+  transform: translateY(1px);
+}
+
+/* Separator */
+.modal-separator {
+  width: 384px;
+  height: 24px;
+  
+  /* Body 3 */
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  
+  color: #000000;
+  
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* View Plans Button (Special style) */
+.modal-viewplans-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 8px;
+  
+  width: 384px;
+  height: 40px;
+  
+  /* Primary Black-Light */
+  background: #504E59;
+  border-radius: 16px;
+  border: none;
+  
+  flex: none;
+  order: 2;
+  align-self: stretch;
+  flex-grow: 0;
+  
+  cursor: pointer;
+  
+  /* SH5 */
+  font-family: 'Figtree', sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  
+  /* Background */
+  color: #FEFFFF;
+  
+  transition: all 0.2s ease;
+}
+
+.modal-viewplans-btn:hover {
+  background: #3d3b42;
+}
+
+.modal-viewplans-btn:active {
+  transform: translateY(1px);
+}
+
+/* Responsive - Mobile (matches Figma's mobile version) */
+@media (max-width: 640px) {
+  .free-questions-modal {
+    width: 276px;
+    padding: 50px;
+  }
+  
+  .modal-content {
+    width: 176px;
+  }
+  
+  .modal-header {
+    width: 176px;
+  }
+  
+  .modal-title {
+    width: 176px;
+    font-size: 24px;
+    line-height: 30px;
+  }
+  
+  .modal-subtitle {
+    width: 176px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  
+  .modal-actions {
+    width: 176px;
+    gap: 18px;
+  }
+  
+  .modal-signup-btn {
+    width: 176px;
+  }
+  
+  .modal-separator {
+    width: 176px;
+  }
+  
+  .modal-viewplans-btn {
+    width: 176px;
+  }
+}
+
+/* Responsive - Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .free-questions-modal {
+    width: 484px;
+    max-width: calc(100vw - 48px);
+  }
+  
+  .modal-content,
+  .modal-header,
+  .modal-title,
+  .modal-subtitle,
+  .modal-actions,
+  .modal-signup-btn,
+  .modal-separator,
+  .modal-viewplans-btn {
+    width: 384px;
+    max-width: 100%;
+  }
+}

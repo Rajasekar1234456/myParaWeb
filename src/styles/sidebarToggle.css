@@ -1,0 +1,296 @@
+/* Override the existing sidebar positioning to work with toggle */
+.lexy-sidebar {
+  position: fixed !important;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: var(--sidebar-w, 280px); /* Use CSS variable from sidebar.css */
+  z-index: 100;
+  will-change: transform, width, padding !important;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Compact state - show only icons */
+.lexy-sidebar.compact {
+  width: var(--sidebar-mini, 56px) !important;
+  padding: 12px 4px !important;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.lexy-sidebar.closed {
+  transform: translateX(-100%) !important;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Container adjustments */
+.lexy-container {
+  display: flex;
+  height: 100vh;
+  background-color: #ffffff;
+  will-change: margin-left;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Main content adjustments based on sidebar state */
+.lexy-container.sidebar-wide .main-content {
+  margin-left: var(--sidebar-w, 280px);
+  width: calc(100% - var(--sidebar-w, 280px));
+}
+
+.lexy-container.sidebar-compact .main-content {
+  margin-left: var(--sidebar-mini, 56px);
+  width: calc(100% - var(--sidebar-mini, 56px));
+}
+
+.lexy-container.sidebar-closed .main-content {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Main content layout */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  will-change: margin-left, width;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  padding-bottom: 50px;
+  scrollbar-gutter: stable; /* Reserve space for scrollbar even when not visible */
+}
+
+/* Update the edge tab positioning to work with our toggle */
+.sidebar-edge-tab {
+  display: none !important; /* Hide the original edge tab */
+}
+
+/* New toggle button styles */
+.sidebar-toggle {
+  position: fixed !important;
+  top: 10px !important;
+  z-index: 1300 !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 8px !important;
+  will-change: transform, left;
+  transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  /*box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;*/
+}
+
+/* Position toggle at top of sidebar when open */
+.lexy-container.sidebar-wide .sidebar-toggle {
+  top: 20px !important;
+}
+
+/* Position toggle - same padding as when open, just slides with sidebar */
+.lexy-container.sidebar-compact .sidebar-toggle {
+  top: 20px !important;
+}
+
+/* Toggle button icon transitions */
+.sidebar-toggle .MuiSvgIcon-root {
+  font-size: 18px !important;
+  transition: transform 0.2s ease !important;
+}
+
+/* Dynamic positioning based on sidebar state */
+.lexy-container.sidebar-wide .sidebar-toggle {
+  left: calc(var(--sidebar-w, 280px) - 20px); /* Overlap the sidebar */
+}
+
+.lexy-container.sidebar-compact .sidebar-toggle {
+  left: calc(
+    var(--sidebar-mini, 56px) - 20px
+  ); /* Same overlap, just slides left with sidebar */
+}
+
+.lexy-container.sidebar-closed .sidebar-toggle {
+  left: 5px !important;
+  top: 10px !important;
+  /* Near the edge when closed */
+}
+
+/* UPDATE this rule */
+.sidebar-toggle:hover {
+  background: transparent !important; /* Changed from #fff */
+  box-shadow: none !important; /* Remove button shadow */
+  border-color: transparent !important;
+}
+
+/* ADD new rule for icon shadow on hover */
+.sidebar-toggle:hover img {
+  filter: drop-shadow(0 2px 4px rgba(40, 45, 60, 0.15));
+}
+
+/* ADD base img style */
+.sidebar-toggle img {
+  transition: filter 0.2s ease !important;
+}
+
+/* Toggle button icon */
+.sidebar-toggle .MuiSvgIcon-root {
+  font-size: 20px !important;
+  transition: transform 0.2s ease !important;
+  color: #5f6368 !important;
+}
+
+/* Responsive design - Tablet & Mobile: overlay mode */
+@media (max-width: 1023px) {
+  .lexy-container.sidebar-wide .main-content,
+  .lexy-container.sidebar-compact .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Chat item animations: use keyframes for reliable mount/Unmount animations
+   and apply staggered delays using nth-child so rows reveal slowly. */
+@keyframes chatSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chatSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+/* Base: hide chat items by default (so mount -> animation is visible) */
+.chat-history .chat-item {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+/* Container-level fade so the whole area gracefully hides/shows when compacting */
+.lexy-sidebar.compact .chat-history,
+.lexy-sidebar.compact .sidebar-bottom {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lexy-sidebar:not(.compact) .chat-history,
+.lexy-sidebar:not(.compact) .sidebar-bottom {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1) 0.12s;
+}
+
+/* When sidebar is expanded, run slideIn animation on each chat row with staggered delays */
+.lexy-sidebar:not(.compact) .chat-history .chat-item {
+  animation-name: chatSlideIn;
+  animation-duration: 360ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stagger delays for the first 12 rows (enough for typical lists) */
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(1) {
+  animation-delay: 120ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(2) {
+  animation-delay: 180ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(3) {
+  animation-delay: 240ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(4) {
+  animation-delay: 300ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(5) {
+  animation-delay: 360ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(6) {
+  animation-delay: 420ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(7) {
+  animation-delay: 480ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(8) {
+  animation-delay: 540ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(9) {
+  animation-delay: 600ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(10) {
+  animation-delay: 660ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(11) {
+  animation-delay: 720ms;
+}
+.lexy-sidebar:not(.compact) .chat-history .chat-item:nth-child(12) {
+  animation-delay: 780ms;
+}
+
+/* When compacting, run slideOut immediately so rows disappear smoothly */
+.lexy-sidebar.compact .chat-history .chat-item {
+  animation-name: chatSlideOut;
+  animation-duration: 220ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 767px) {
+  .lexy-sidebar:not(.compact) {
+    width: 90vw !important;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Hide toggle button on mobile - use hamburger menu instead */
+  .sidebar-toggle {
+    display: none !important;
+  }
+
+  /* Hide ALL compact profile avatars on mobile - they should never show on closed/overlay sidebar */
+  .sidebar-bottom-compact {
+    display: none !important;
+  }
+}
+
+/* Tablet: 768px - 1023px - Show toggle button (no hamburger menu) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lexy-sidebar:not(.compact) {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Show toggle button on tablet */
+  .sidebar-toggle {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .lexy-sidebar:not(.compact) {
+    width: 70vw !important;
+  }
+
+  .lexy-container.sidebar-wide .sidebar-toggle {
+    left: calc(100vw - 60px);
+    top: 15px !important;
+  }
+
+  .lexy-container.sidebar-compact .sidebar-toggle {
+    left: calc(var(--sidebar-mini, 56px) - 20px);
+    top: 10px !important;
+  }
+
+  .sidebar-toggle {
+    top: 15px !important;
+  }
+}

@@ -1,0 +1,26 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2168_872)">
+<rect width="24" height="24" rx="12" fill="url(#paint0_linear_2168_872)"/>
+<mask id="mask0_2168_872" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<rect width="24" height="24" rx="12" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_2168_872)">
+<mask id="mask1_2168_872" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="-1" width="24" height="25">
+<rect x="1" y="-0.5" width="24" height="24" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask1_2168_872)">
+<path d="M11.9998 18C11.8497 18 11.724 17.9492 11.6227 17.8477C11.5213 17.7463 11.4706 17.6206 11.4706 17.4706V12.5294H6.52941C6.37941 12.5294 6.25371 12.4786 6.15229 12.3771C6.05076 12.2756 6 12.1498 6 11.9998C6 11.8497 6.05076 11.724 6.15229 11.6227C6.25371 11.5213 6.37941 11.4706 6.52941 11.4706H11.4706V6.52941C11.4706 6.37941 11.5214 6.25371 11.6229 6.15229C11.7244 6.05076 11.8502 6 12.0002 6C12.1503 6 12.276 6.05076 12.3773 6.15229C12.4787 6.25371 12.5294 6.37941 12.5294 6.52941V11.4706H17.4706C17.6206 11.4706 17.7463 11.5214 17.8477 11.6229C17.9492 11.7244 18 11.8502 18 12.0002C18 12.1503 17.9492 12.276 17.8477 12.3773C17.7463 12.4787 17.6206 12.5294 17.4706 12.5294H12.5294V17.4706C12.5294 17.6206 12.4786 17.7463 12.3771 17.8477C12.2756 17.9492 12.1498 18 11.9998 18Z" fill="white"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_2168_872" x1="11.8621" y1="1.77778" x2="13.2888" y2="23.9169" gradientUnits="userSpaceOnUse">
+<stop stop-color="#008CFF" stop-opacity="0.98"/>
+<stop offset="0.509615" stop-color="#2964FF"/>
+<stop offset="0.966346" stop-color="#063CC7"/>
+</linearGradient>
+<clipPath id="clip0_2168_872">
+<rect width="24" height="24" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

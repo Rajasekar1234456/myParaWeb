@@ -1,0 +1,138 @@
+.chat-scope {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 96px; /* space for bottom input */
+}
+
+/* Scrollable messages area */
+.chat-scope .chat-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 24px;
+  scroll-behavior: smooth;
+}
+
+/* Message bubbles */
+.chat-scope .bubble {
+  max-width: 900px;
+  margin: 0 auto 16px auto;
+}
+
+.chat-scope .bubble-user {
+  display: inline-flex;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #111827;
+  border-radius: 16px;
+  padding: 10px 14px;
+  align-self: flex-end;
+}
+
+.chat-scope .bubble-assistant {
+  border-radius: 14px;
+}
+
+/* Assistant response card */
+.chat-scope .resp-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.chat-scope .resp-text {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  color: #0f172a;
+}
+
+.chat-scope .resp-heading {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.chat-scope .source-list {
+  display: grid;
+  gap: 6px;
+}
+
+.chat-scope .source-item {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 13px;
+  background: #f8fafc;
+  border: 1px dashed #e5e7eb;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #0f172a;
+}
+
+.chat-scope .related-q {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #0f172a;
+}
+
+/* Actions + footer */
+.chat-scope .resp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.chat-scope .resp-btn {
+  text-transform: none !important;
+}
+
+.chat-scope .resp-icon-btn.active {
+  color: red !important;
+}
+.resp-icon-btn .copy-btn {
+  color: 'red' !important;
+}
+.chat-scope .resp-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Bottom input bar (sticky) */
+.chat-scope .chat-input-bar {
+  position: sticky;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  margin: 0 auto 8px auto;
+  max-width: 900px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 8px 12px;
+  box-shadow: 0px 0px 9px 6px rgba(0, 0, 0, 0.05);
+  z-index: 5;
+}
+
+/* Only target the TextField within chat scope */
+.chat-scope .chat-input .MuiInputBase-input {
+  height: 40px;
+  padding: 0 8px;
+}
+
+.thumb-icon {
+  width: 24px;
+  height: 24px;
+  color: red !important;
+  opacity: 0.2;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.thumb-icon:hover,
+.thumb-icon.active {
+  color: #1935ff !important;
+  opacity: 0.5; /* 50% */
+}

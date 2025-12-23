@@ -1,0 +1,218 @@
+/* ---- Page shell --------------------------------------------------------- */
+/* Base styles (Desktop first approach) */
+.ru-page{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background: transparent;        /* or a subtle solid color */
+  animation: none;                 /* remove lpShift if not needed */
+}
+
+/* Background video root */
+.ru-bg-video {
+  position: fixed;       /* sits behind the entire page */
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;  /* never blocks clicks */
+}
+
+/* The video itself fills the screen */
+.ru-bg-video__el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* cover viewport like a background image */
+  opacity: 0.9;          /* tweak to taste */
+  filter: saturate(1.02) contrast(1.02); /* gentle polish */
+}
+
+/* Optional soft overlay for legibility */
+.ru-bg-video__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 60% at 50% 30%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.0) 60%),
+    linear-gradient(to bottom, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.00) 25%, rgba(255,255,255,0.25) 100%);
+}
+
+/* Make sure your foreground content is above the video */
+.ru-topbar, .ru-hero, .ru-panel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Respect reduced motion (keep poster only) */
+@media (prefers-reduced-motion: reduce) {
+  .ru-bg-video__el {
+    display: none;
+  }
+  .ru-bg-video {
+    background: url('/images/0_Abstract_Blurred_1280x720.svg') center / cover no-repeat;
+  }
+}
+
+/* ---- Top bar ------------------------------------------------------------ */
+.ru-topbar {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.ru-topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  color: #111322;
+}
+
+.ru-topbar .brand-icon { display: block; }
+
+/* ---- Hero (centers card; leaves room for footer panel) ----------------- */
+.ru-hero { flex:1; display:flex; justify-content:center; align-items:flex-start; padding-top:25px;}
+
+/* Keep content from stretching too wide */
+.ru-content {
+  width: 100%;
+  max-width: 525px;
+}
+
+/* ---- Headings ----------------------------------------------------------- */
+.ru-title {
+  font-family: 'Figtree', sans-serif !important;
+  text-align: center !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
+  color: #1f2328 !important;
+  margin-bottom: 6px !important;
+}
+
+.ru-subtitle {
+  text-align: center;
+  color: #9747FF; /* slate purple */
+  margin-bottom: 10px !important;
+  font-size: 24px !important;
+  font-weight: 500;
+  font-family: 'Figtree', sans-serif !important;
+}
+
+/* ---- Card --------------------------------------------------------------- */
+.ru-card {
+  padding: 24px 60px;
+  border-radius: 16px !important;
+  border: 1px solid rgba(140, 148, 170, 0.25);
+  backdrop-filter: blur(4px);
+  background: #E6E6FA !important;          /* <-- soft lavender background */
+  box-shadow: 0 10px 28px rgba(40,45,60,.18) !important;
+}
+
+
+/* ---- Inputs: make size/shape match CTA --------------------------------- */
+.field { margin-bottom: 18px !important; }
+
+.MuiTextField-root .MuiOutlinedInput-root {
+  height: 45px;                            /* match button */
+  border-radius: 28px !important;          /* pill */
+  background: #fff;
+}
+
+/* inner text */
+.MuiTextField-root .MuiOutlinedInput-input {
+  padding: 12px 16px !important;
+  font-size: 15px;
+}
+
+/* outline colors */
+.MuiOutlinedInput-notchedOutline {
+  border-color: #e1e4ea !important;
+}
+.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #8f7bff !important;        /* purple focus */
+  box-shadow: 0 0 0 3px rgba(143,123,255,.15);
+}
+
+/* adornment icons tint */
+.MuiInputAdornment-root .MuiIconButton-root {
+  color: #9aa0a6;
+}
+
+/* ---- CTA button (purple gradient) -------------------------------------- */
+.cta-purple {
+  --start: #7b4dff;
+  --end:   #7F00FF;
+  background: linear-gradient(90deg, var(--start), var(--end));
+  color: #fff !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  font-size: 15px;
+  height: 48px;                            /* same as inputs */
+  border-radius: 28px !important;
+  box-shadow: 0 6px 18px rgba(123,77,255,.32) !important;
+  margin-top: 6px !important;
+}
+.cta-purple:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 10px 28px rgba(123,77,255,.38) !important;
+}
+
+/* ---- Under-CTA row ------------------------------------------------------ */
+.already {
+  font-family: 'Figtree', sans-serif !important;
+  color: #61656f !important;
+  margin-top: 16px !important;
+  font-size: 16px !important;
+}
+
+.already .link {
+  font-family: 'Figtree', sans-serif !important;
+  text-transform: none !important;
+  font-size: 16px !important;
+  background: linear-gradient(90deg, #7b4dff, #7F00FF); /* purple text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 !important;
+  min-width: 0 !important;
+  margin-bottom: 5px !important;
+}
+
+/* ---- Footer (panel mode on /register) ---------------------------------- */
+.footer-panel {
+  position: static;
+  background: #fff;              /* subtle lavender like screenshot */
+  border: 1px solid #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 18px rgba(44,53,63,0.12);
+  padding: 30px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin: 12px 16px;
+}
+
+/* Optional: slightly tighter links inside panel */
+.footer-links { gap: 1.6em; }
+
+.ru-actions {
+  display: flex;
+  align-items: center;
+}
+
+.ru-btn{
+  height:50px; 
+  padding:0 20px; 
+  border-radius:9999px; 
+  font-weight:500; 
+  cursor:pointer; 
+  border:1px solid transparent;
+  font-size: 16px;
+}
+
+.ru-btn--ghost{
+  background:#fff; 
+  border-color:#e6e8ef;
+}

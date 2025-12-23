@@ -1,0 +1,109 @@
+:root {
+  --cd-bg: #ffffff;
+  --cd-text: #0f172a;            /* near-black */
+  --cd-border: #e5e7eb;          /* gray-200 */
+  --cd-muted: #f8fafc;           /* gray-50 */
+  --cd-primary: #2563eb;         /* blue-600 */
+  --cd-primary-hover: #1d4ed8;   /* blue-700 */
+  --cd-shadow: 0 20px 60px rgba(2, 6, 23, 0.25);
+}
+
+/* Square, centered paper */
+.config-dialog-paper {
+  width: 525px;
+  height: 425px;
+  max-width: 92vw;
+  max-height: 92vh;
+  background: var(--cd-bg);
+  color: var(--cd-text);
+  border-radius: 16px;
+  box-shadow: var(--cd-shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.config-dialog-title {
+  font-size: 24px !important;
+  padding: 20px 24px 8px !important;
+}
+
+/* Body */
+.config-dialog-content {
+  padding: 8px 24px 0 24px !important;
+  flex: 1 1 auto;
+  overflow: hidden auto;
+}
+
+/* Form layout */
+.config-form {
+  display: grid;
+  gap: 16px;
+}
+
+/* TextField theming (rectangular, black labels/inputs) */
+.config-field .MuiOutlinedInput-root {
+  background: var(--cd-muted);
+  border-radius: 10px;
+}
+.config-field .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cd-border);
+}
+.config-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #cbd5e1; /* gray-300 */
+}
+.config-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cd-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.config-field .MuiInputBase-input {
+  color: var(--cd-text);
+  height: 44px;
+  padding: 12px 14px;
+}
+.config-field__label {
+  color: var(--cd-text) !important;
+  font-weight: 600 !important;
+}
+.config-field .MuiInputLabel-root.Mui-focused {
+  color: var(--cd-primary) !important;
+}
+
+/* Footer */
+.config-dialog-actions {
+  padding: 16px 24px 20px !important;
+  border-top: 1px solid var(--cd-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.config-actions-right {
+  display: flex;
+  gap: 12px;
+}
+
+/* Buttons */
+.config-btn {
+  text-transform: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+.config-btn--ghost {
+  color: var(--cd-text) !important;
+}
+.config-btn--secondary {
+  border-color: var(--cd-border) !important;
+  color: var(--cd-text) !important;
+  background: #fff !important;
+}
+.config-btn--secondary:hover {
+  background: #f3f4f6 !important;
+  border-color: var(--cd-primary) !important;
+}
+.config-btn--primary {
+  background: var(--cd-primary) !important;
+  color: #fff !important;
+}
+.config-btn--primary:hover {
+  background: var(--cd-primary-hover) !important;
+}

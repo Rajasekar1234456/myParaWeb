@@ -1,0 +1,28 @@
+/* Base dark card with soft corners */
+.lexy-toast {
+  background: #111418 !important;
+  color: #e6e6e6 !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35) !important;
+  padding: 8px 14px !important;
+}
+
+/* body text */
+.lexy-toast__body {
+  font-weight: 500;
+}
+
+/* move progress bar to the top & make it green */
+.lexy-toast .Toastify__progress-bar,
+.lexy-toast__progress {
+  top: 0;
+  bottom: auto;
+  height: 4px;
+  background: #22c55e !important;            /* green */
+}
+
+/* success icon color nudge (optional) */
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #22c55e !important;
+}

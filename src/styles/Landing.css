@@ -1,0 +1,513 @@
+/* Base styles (Desktop first approach) */
+.lp-page{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background: transparent;        /* or a subtle solid color */
+  animation: none;                 /* remove lpShift if not needed */
+}
+
+@keyframes lpShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Background video root */
+.lp-bg-video {
+  position: fixed;       /* sits behind the entire page */
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;  /* never blocks clicks */
+}
+
+/* The video itself fills the screen */
+.lp-bg-video__el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* cover viewport like a background image */
+  opacity: 0.9;          /* tweak to taste */
+  filter: saturate(1.02) contrast(1.02); /* gentle polish */
+}
+
+/* Optional soft overlay for legibility */
+.lp-bg-video__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 60% at 50% 30%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.0) 60%),
+    linear-gradient(to bottom, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.00) 25%, rgba(255,255,255,0.25) 100%);
+}
+
+/* Make sure your foreground content is above the video */
+.lp-topbar, .lp-hero, .footer-panel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Respect reduced motion (keep poster only) */
+@media (prefers-reduced-motion: reduce) {
+  .lp-bg-video__el {
+    display: none;
+  }
+  .lp-bg-video {
+    background: url('/images/0_Abstract_Blurred_1280x720.svg') center / cover no-repeat;
+  }
+}
+
+/* === DESKTOP STYLES === */
+.lp-topbar{
+  height:80px; 
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between;
+  padding:0 24px; 
+  background:#fff; 
+  border-bottom:1px solid #e6e8ef;
+}
+
+.brand{
+  display:flex; 
+  align-items:center; 
+  gap:6px; 
+  font-weight:600; 
+  color:#111322;
+}
+
+.lp-actions{
+  display:flex; 
+  gap:10px;
+}
+
+.lp-btn{
+  height:50px; 
+  padding:0 18px; 
+  border-radius:9999px; 
+  font-weight:500; 
+  cursor:pointer; 
+  border:1px solid transparent;
+  font-size: 14px;
+}
+
+.lp-btn--ghost{
+  background:#fff; 
+  border-color:#e6e8ef;
+}
+
+.lp-btn--primary{
+  background:#191919; 
+  color:#fff;
+}
+
+.lp-hero{
+  flex:1; 
+  display:flex; 
+  flex-direction:column; 
+  align-items:center; 
+  justify-content:center;
+  text-align:center; 
+  padding:25px 18px 200px;
+}
+
+.lp-title {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 85px;
+  font-weight: 500 !important;
+  background: linear-gradient(273.46deg, #DCAC93 13.5%, #89A2BE 38.82%, #C2C2E1 59.84%, #A48AC8 80.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lp-subtitle {
+  font-size: 65px;
+  font-weight: 500 !important;
+  margin-bottom: 12px;
+  background: linear-gradient(273.46deg, #DCAC93 13.5%, #89A2BE 38.82%, #C2C2E1 59.84%, #A48AC8 80.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.9;
+  font-family: 'Figtree', sans-serif !important;
+}
+
+.lp-hero h5{
+  margin: 0 0 25px;
+  font-size: 14px;
+  color:#1F1D1A !important;
+  max-width: 650px;
+}
+
+.lp-search{
+  display:flex; 
+  align-items:center; 
+  gap:8px;
+  width: 645px;
+  max-width: 92vw;
+  border-radius:9999px;
+  padding:5px 5px 5px 20px;
+  background: linear-gradient(271.46deg, #DCAC93 0.13%, #89A2BE 37.6%, #C2C2E1 67.58%, #A48AC8 97.56%);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 16px 46px rgba(2,6,23,0.10), 0 3px 8px rgba(2,6,23,0.06);
+}
+
+.lp-search input{
+  flex:1; 
+  height:48px; 
+  border:0; 
+  outline:0; 
+  background:transparent;
+  color:#ffffff; 
+  font-size:16px;
+  /*text-align:center;*/
+}
+
+.lp-search input:not(:placeholder-shown){ 
+  text-align:left; 
+}
+
+.lp-search input::placeholder{ 
+  color:rgba(255,255,255,.92); 
+}
+
+.lp-search-icon{
+  width:45px; 
+  height:45px; 
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.9);
+  background:#fff;
+  display:grid; 
+  place-items:center; 
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(103,114,160,.28);
+  margin-right: 0.5em;
+}
+
+.lp-search-icon img{ 
+  width:30px; 
+  height:18px; 
+  opacity:.9;
+}
+
+.lp-links{
+  margin-top: 24px;
+  display:flex; 
+  align-items:center; 
+  gap:8px; 
+  flex-wrap:wrap; 
+  justify-content:center;
+  font-size: 14px;
+}
+
+.lp-links-label{
+  text-transform: uppercase;
+  font-weight:500;
+  background:#A48ACB;
+  -webkit-background-clip:text; 
+  -webkit-text-fill-color:transparent;
+  margin-right: 8px;
+}
+
+.lp-link{
+  color:#1F1D1A; 
+  text-decoration:none; 
+  font-weight:400;
+  cursor: pointer;
+}
+
+.lp-separator{ 
+  color: #000; 
+  font-weight:300; 
+}
+
+/* Footer styles - Keep existing footer behavior */
+.footer-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 24px;
+  background: #FFFFFF;
+  border-top: 1px solid #e6e8ef;
+  margin-top: auto;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-link {
+  color: #000 !important;
+  text-decoration: none;
+  font-size: 16px !important;
+  font-family: 'Figtree', sans-serif !important;
+  margin-left: 1.5em !important;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.footer-brand {
+  color: #666;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+
+.footer-right-email {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 3rem;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 16px !important;
+}
+
+.footer-email-contact {
+  color: #000;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 16px !important;
+}
+
+.footer-email {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 16px !important;
+}
+
+/* Hide mobile logo on desktop */
+.footer-mobile-logo {
+  display: none;
+}
+
+/* === TABLET STYLES (800px - 1279px) === */
+@media screen and (max-width: 1279px) and (min-width: 800px) {
+  .lp-topbar {
+    height: 80px;
+    padding: 0 20px;
+  }
+  
+  .brand img {
+    width: 130px;
+    height: 45px;
+  }
+  
+  .lp-btn {
+    height: 48px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  
+  .lp-hero {
+    padding: 20px 16px 40px;
+  }
+  
+  .lp-title {
+    font-size: 70px;
+  }
+  
+  .lp-subtitle {
+    font-size: 55px;
+  }
+  
+  .lp-hero h5 {
+    font-size: 17px;
+    margin: 0 0 28px;
+    max-width: 550px;
+  }
+  
+  .lp-search {
+    width: 580px;
+  }
+  
+  .lp-search input {
+    height: 46px;
+    font-size: 15px;
+  }
+  
+  .lp-search-icon {
+    width: 43px;
+    height: 43px;
+  }
+  
+  .lp-links {
+    font-size: 13px;
+  }
+}
+
+/* === MOBILE STYLES (below 800px) === */
+@media screen and (max-width: 799px) {
+  /* Show an empty topbar as a spacer */
+  .lp-topbar {
+    display: flex;            /* keep layout flow */
+    align-items: center;
+    justify-content: space-between;
+    height: 75px;             /* smaller mobile height */
+    padding: 0 12px;
+    background: #FFFFFF;  /* see the bg/video through */
+    border-bottom: 0;         /* no line */
+    position: relative;
+    z-index: 1;               /* stays above video */
+    pointer-events: none;     /* nothing clickable */
+  }
+
+  /* Hide header contents on mobile while keeping the bar */
+  .lp-topbar > * {
+    display: none !important;
+  }
+  
+  .lp-page {
+    background: linear-gradient(120deg,#f5f3ff,#faf5ff,#f0f9ff,#fdfdfd);
+  }
+  
+  .lp-hero {
+    flex: 1;
+    padding: 60px 20px 20px;
+  }
+  
+  .lp-title {
+    font-size: 48px;
+    margin-bottom: 0;
+    line-height: 1;
+  }
+  
+  .lp-subtitle {
+    font-size: 24px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+    font-weight: 300;
+  }
+  
+  .lp-hero h5 {
+    font-size: 11px;
+    margin: 0 0 24px;
+    max-width: 250px;
+    line-height: 1.4;
+    color: #333;
+  }
+  
+  .lp-search {
+    width: 280px;
+    padding: 4px 4px 4px 16px;
+    margin-bottom: 20px;
+    border-radius: 25px;
+  }
+  
+  .lp-search input {
+    height: 36px;
+    font-size: 11px;
+  }
+  
+  .lp-search-icon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .lp-search-icon img {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .lp-links {
+    margin-top: 0;
+    font-size: 9px;
+    gap: 2px;
+    max-width: 280px;
+    line-height: 1.3;
+  }
+  
+  .lp-links-label {
+    margin-right: 4px;
+    font-size: 8px;
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  
+  .lp-link {
+    font-size: 9px;
+  }
+  
+  .lp-separator {
+    font-size: 9px;
+  }
+  
+  /* Mobile Footer - reorder existing elements only */
+  .footer-panel {
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 16px 20px 20px !important;
+    align-items: center !important;
+  }
+  
+  .footer-left {
+    order: 1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  .footer-left .footer-links {
+    flex-direction: column !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  
+  .footer-left .footer-link {
+    font-size: 11px !important;
+    color: #666 !important;
+  }
+  
+  .footer-right-email {
+    order: 2 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin-top: 8px !important;
+  }
+  
+  .footer-email-contact,
+  .footer-email {
+    font-size: 11px !important;
+  }
+  
+  /* Show mobile logo */
+  .footer-mobile-logo {
+    order: 3 !important;
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin-top: 12px !important;
+  }
+  
+  .footer-right {
+    order: 4 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin-top: 8px !important;
+  }
+  
+  .footer-brand {
+    font-size: 9px !important;
+    color: #999 !important;
+  }
+  
+  /* Hide main logo in mobile footer */
+  .footer-left img {
+    display: none !important;
+  }
+}
